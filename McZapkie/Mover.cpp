@@ -2350,7 +2350,7 @@ double TMoverParameters::ComputeMovement(double dt, double dt1, const TTrackShap
 		}
 		// wykolejanie wkutek niezgodnosci kategorii toru i pojazdu
 		if (!TestFlag(RunningTrack.CategoryFlag, CategoryFlag))
-			Derail(WRONG_TRACK_TYPE);
+			//Derail(WRONG_TRACK_TYPE);
 
 		// dL:=(V+AccS*dt/2)*dt;
 		// przyrost dlugosci czyli przesuniecie

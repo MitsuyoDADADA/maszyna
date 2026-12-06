@@ -9886,6 +9886,12 @@ vehicle_table::update_off_track_contacts( double const Deltatime ) {
             // one on the rails: along them into its speed, across them on its wheels, as a coupling pulls them off
             auto &othermover { *other->MoverParameters };
             othermover.V += glm::dot( impulse, otherbody.guide ) / std::max( othermover.TotalMass, 1.0 );
+            if (othermover.CategoryFlag == 2) {
+                if (false == TestFlag(othermover.DamageFlag, dtrain_out) && glm::length(impulse) > 0.0)
+                    othermover.derail_in_collision(COLLISION_PUSHED_OFF,
+                    std::format("hit by {}", vehicle->MoverParameters->Name));
+                    continue;
+            }
             if( TestFlag( othermover.DamageFlag, dtrain_out ) ) {
                 continue;
             }
